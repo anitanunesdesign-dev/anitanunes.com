@@ -106,6 +106,28 @@ body.light-theme {
     --highlight: #ce0075;
 }
 
+/* Botões em modo light-theme: preto com texto branco */
+body.light-theme .view-more-btn.filled {
+    background: #000000;
+    border-color: #000000;
+    color: #ffffff;
+}
+
+body.light-theme .view-more-btn.filled:hover {
+    opacity: 0.85;
+}
+
+body.light-theme .view-more-btn.stroke {
+    background: transparent;
+    border-color: #000000;
+    color: #000000;
+}
+
+body.light-theme .view-more-btn.stroke:hover {
+    background: #000000;
+    color: #ffffff;
+}
+
 
 
 /* Largura e centralização do conteúdo principal */
@@ -400,14 +422,13 @@ letter-spacing: 2.8px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 12px 24px;
+    padding: 8px 20px;
     border-radius: 999px;
     border: 1px solid transparent;
     text-decoration: none;
     cursor: pointer;
-    font-weight: 650;
-    text-transform: uppercase;
-    font-size: 11px;
+    font-weight: 500 !important;
+    font-size: 12px;
     text-align: center;
     width: fit-content;
     transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
@@ -420,9 +441,9 @@ letter-spacing: 2.8px;
 }
 
 .view-more-btn.filled {
-    background: var(--highlight);
-    border-color: var(--highlight);
-    color: #ffffff;
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #000000;
 }
 
 .view-more-btn.filled:hover {
@@ -431,34 +452,20 @@ letter-spacing: 2.8px;
 
 .view-more-btn.stroke {
     background: transparent;
-    border-color: var(--highlight);
-    color: var(--highlight);
-}
-
-.view-more-btn.stroke:hover {
-    background: var(--highlight);
+    border-color: #ffffff;
     color: #ffffff;
 }
 
-
-
-
-
-
-.view-more-btn {
-    padding: 10px 20px;
-    font-size: 0.8rem;
+.view-more-btn.stroke:hover {
+    background: #ffffff;
+    color: #000000;
 }
 
-/* Botões da página inicial, excluindo o botão de colunas */
-.index-page .view-more-btn:not(.columns-toggle) {
-    padding: 7px 15px;
-
-}
 
 .home-editorial-section .books-toolbar {
     display: none;
 }
+
 
 /* ------------------- L A N D I N G  --------------- */
 .landing {
@@ -541,7 +548,7 @@ letter-spacing: 2.8px;
 .home-editorial-section .books-actions:has(.buy) {
     margin-left: var(--h2-margin-left);
     padding-left: var(--h2-padding-left);
-    padding-bottom: 30px;
+    padding-bottom: 50px;
 }
 
 /* Espaçamento das ações depois da grelha de livros */
@@ -552,15 +559,52 @@ letter-spacing: 2.8px;
     padding-right: 0;
 }
 
-.index-page .home-editorial-section .books-grid+.books-actions .view-more-btn {
-    padding: 9px 18px;
+/* ------------------- MITOCONEXÃO na página inicial --------------- */
+.index-page .design-showcase {
+    --page-margin: 3vw;
+    width: min(1500px, calc(100% - (var(--page-margin) * 2)));
+    margin: 0 auto;
+    padding: clamp(64px, 8vw, 112px) 0 150px;
+    border-top: 1px solid var(--surface-border);
+}
+
+.index-page .design-showcase + .design-showcase {
+    margin-top: 0;
+    padding-bottom: 150px;
+}
+
+/* Alinhar título do MitOConexão com a grid */
+.index-page .design-showcase__title {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+    padding-bottom: 60px;
+}
+
+/* Esconder elementos a partir da linha 4 no index */
+.index-page .design-showcase--mito .design-grid .module:nth-child(n+10) {
+    display: none;
+}
+
+/* Aumentar tamanho dos textos do MitOConexão no index */
+.index-page .design-showcase--mito .module--text-block p {
+    font-size: 1.1rem;
+}
+
+/* Botão "Ver mais" centrado */
+.design-showcase__actions {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(32px, 4vw, 64px);
 }
 
 
+p.books-text__large{
+    font-size: 1.4rem !important;
+}
 
 
 /*  --------------------------------------  ecrãs largos -------------------------------------- */
-@media (min-width: 1081px) {
+@media (min-width: 1181px) {
 
     .home-editorial-section .books-toolbar {
         justify-content: flex-end;
@@ -605,7 +649,7 @@ letter-spacing: 2.8px;
     }
 
     .home-editorial-section .books-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .home-editorial-section .book-card {
@@ -637,6 +681,13 @@ letter-spacing: 2.8px;
 }
 
 /*  ------------------------------------------tablets e ecrãs pequenos END ----------------------------------------------------------------- */
+
+/* Telemóvel: 1 coluna apenas */
+@media (max-width: 768px) {
+    .home-editorial-section .books-grid {
+        grid-template-columns: 1fr;
+    }
+}
 
 /* Margem lateral reduzida do título principal e do parágrafo em mobile */
 @media (max-width: 1023px) {

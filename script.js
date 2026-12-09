@@ -129,7 +129,7 @@ function applyTheme(theme, persist = true) {
   }
 }
 
-// Loads the 9 most recent books into the home page grid
+// Loads the 18 most recent books into the home page grid
 async function showRecentHomeBooks() {
   const editorialSection = document.querySelector('.home-editorial-section');
   if (!editorialSection) return;
@@ -155,7 +155,7 @@ async function showRecentHomeBooks() {
         const dateB = parseDateString(b.dataset.date || b.querySelector('.book-date')?.textContent);
         return dateB - dateA;
       })
-      .slice(0, 9)
+      .slice(0, 18)
       .map((card) => document.importNode(card, true));
 
     grid.replaceChildren(...selectedCards);
