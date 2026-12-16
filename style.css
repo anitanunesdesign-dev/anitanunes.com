@@ -663,6 +663,12 @@ p.books-text__large{
 
 /*  ------------------------------------------tablets e ecrãs pequenos ----------------------------------------------------------------- */
 
+@media (width < 1660px) {
+    .home-editorial-section .books-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 @media (max-width: 1023px) {
 
 
@@ -687,10 +693,6 @@ p.books-text__large{
     .home-editorial-section .columns-toggle {
         padding: 8px 12px;
         font-size: 0.7rem;
-    }
-
-    .home-editorial-section .books-grid {
-        grid-template-columns: repeat(2, 1fr);
     }
 
     .home-editorial-section .book-card {
@@ -723,8 +725,8 @@ p.books-text__large{
 
 /*  ------------------------------------------tablets e ecrãs pequenos END ----------------------------------------------------------------- */
 
-/* Telemóvel: 1 coluna apenas */
-@media (max-width: 768px) {
+/* Ecrãs mais pequenos: 1 coluna apenas */
+@media (width < 1000px) {
     .home-editorial-section .books-grid {
         grid-template-columns: 1fr;
     }
