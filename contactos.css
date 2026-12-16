@@ -341,7 +341,7 @@ body.contact-page .contact-form button {
 }
 
 /* Estilo das caixas de escrita. */
-.contact-form input,
+.contact-form__field input,
 .contact-form textarea {
     width: 100%;
     padding: 14px 16px;

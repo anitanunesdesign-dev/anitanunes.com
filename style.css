@@ -43,6 +43,10 @@
 
 
 /* Configuração base do documento */
+html {
+    overflow-x: clip;
+}
+
 body {
     margin: 0;
     padding: 0;
@@ -248,13 +252,12 @@ letter-spacing: 2.8px;
 /* Botão que alterna o número de colunas */
 .home-editorial-section .columns-toggle {
     gap: 5px;
-    padding: 9px 18px;
 }
 
 /* Pequeno indicador visual do botão de colunas */
 .home-editorial-section .columns-toggle__square {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 2px;
     background: currentColor;
     opacity: 0.9;
@@ -462,20 +465,15 @@ letter-spacing: 2.8px;
 }
 
 
-.home-editorial-section .books-toolbar {
-    display: none;
-}
-
-
 /* ------------------- L A N D I N G  --------------- */
 .landing {
     height: auto;
-    width: 100vw;
+    width: 100%;
 }
 
 .landing-grid {
-    grid-template-columns: 1fr;
-    width: 100vw;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
 
 }
 
@@ -568,10 +566,6 @@ letter-spacing: 2.8px;
         top: 8vw;
     } */
 
-.book-meta+.book-meta {
-    right: 6vw;
-}
-
 .store-callout__content {
     margin-left: 5vw;
     margin-right: 5vw;
@@ -619,6 +613,7 @@ letter-spacing: 2.8px;
     margin-left: 0 !important;
     padding-left: 0 !important;
     padding-bottom: 60px;
+    overflow-wrap: anywhere;
 }
 
 /* Esconder elementos a partir da linha 4 no index */
@@ -664,8 +659,14 @@ p.books-text__large{
 /*  ------------------------------------------tablets e ecrãs pequenos ----------------------------------------------------------------- */
 
 @media (width < 1660px) {
-    .home-editorial-section .books-grid {
+    .home-editorial-section .books-grid,
+    .books-page .books-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .books-page .columns-toggle,
+    .home-editorial-section .books-toolbar {
+        display: none;
     }
 }
 
@@ -714,10 +715,6 @@ p.books-text__large{
         font-size: 0.8rem;
     }
 
-    .books-page .books-grid {
-        grid-template-columns: 1fr;
-    }
-
     .books-page .book-card {
         height: 90vh;
     }
@@ -727,8 +724,23 @@ p.books-text__large{
 
 /* Ecrãs mais pequenos: 1 coluna apenas */
 @media (width < 1000px) {
-    .home-editorial-section .books-grid {
+    .home-editorial-section .books-grid,
+    .books-page .books-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (1000px <= width < 1660px) {
+    .home-editorial-section .book-card,
+    .books-page .book-card {
+        max-height: calc(100dvh - var(--site-header-height) - 5px);
+    }
+}
+
+@media (width >= 1660px) {
+    .home-editorial-section:has(.columns-toggle[data-columns="2"]) .book-card,
+    .books-page:has(.columns-toggle[data-columns="2"]) .book-card {
+        max-height: calc(100dvh - var(--site-header-height) - 5px);
     }
 }
 

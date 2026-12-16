@@ -43,7 +43,8 @@
     background: #e9e9e9;
 }
 
-.books-page .book-meta + .book-meta {
+.books-page .book-meta + .book-meta,
+.home-editorial-section .book-meta + .book-meta {
     right: 25px;
     padding-right: 0;
 }
@@ -221,7 +222,8 @@ body.light-theme .overlay {
         gap: 0;
     }
 
-    .books-page .book-meta + .book-meta {
+    .books-page .book-meta + .book-meta,
+    .home-editorial-section .book-meta + .book-meta {
         right: 5vw;
     }
 
@@ -286,10 +288,4 @@ body.light-theme .overlay {
 
 
 
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-    .books-page .books-grid {
-        grid-template-columns: repeat(var(--books-columns, 3), minmax(0, 1fr));
     }
-}

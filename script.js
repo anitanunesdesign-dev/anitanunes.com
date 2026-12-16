@@ -211,7 +211,7 @@ function initEmindBadges(root = document) {
   });
 }
 
-// Home page: lets visitors cycle the editorial books grid through 2-5 columns, remembered via localStorage
+// Home page: lets visitors cycle the editorial books grid through 2-4 columns
 function initHomeBooksColumnsToggle() {
   const editorialSection = document.querySelector('.home-editorial-section');
   if (!editorialSection) return;
@@ -220,18 +220,16 @@ function initHomeBooksColumnsToggle() {
   const toggleButton = editorialSection.querySelector('.columns-toggle');
   if (!grid || !toggleButton) return;
 
-  const columnValues = [2, 3, 4, 5];
+  const columnValues = [2, 3, 4];
   const columnScales = {
     2: 1,
     3: 0.9,
     4: 0.81,
-    5: 0.73,
   };
   const columnTextScales = {
     2: 1,
     3: 0.85,
     4: 0.7,
-    5: 0.55,
   };
   const initialColumns = 3;
 
@@ -242,7 +240,6 @@ function initHomeBooksColumnsToggle() {
     const nextColumns = columnValues[(columnValues.indexOf(columns) + 1) % columnValues.length];
     toggleButton.setAttribute('aria-label', `Alternar grelha para ${nextColumns} colunas`);
     toggleButton.dataset.columns = String(columns);
-    localStorage.setItem('home-books-columns', String(columns));
   };
 
   applyColumns(initialColumns);
@@ -269,18 +266,12 @@ function initLivrosBooksColumnsToggle() {
     4: 0.81,
     5: 0.73,
   };
-  const savedColumns = Number(localStorage.getItem('livros-books-columns-preference'));
-  const legacyColumns = Number(localStorage.getItem('livros-books-columns'));
-  const initialColumns = columnValues.includes(savedColumns)
-    ? savedColumns
-    : columnValues.includes(legacyColumns) && legacyColumns !== 2
-      ? legacyColumns
-      : 3;
+  const initialColumns = 3;
 
   // Grid is queried on every call because it may be replaced (e.g. by organizeGridByYear).
   const getGrid = () => booksSection.querySelector('.books-grid');
 
-  const applyColumns = (columns, persist = false) => {
+  const applyColumns = (columns) => {
     const grid = getGrid();
     if (!grid) return;
     grid.style.setProperty('--books-columns', String(columns));
@@ -288,9 +279,6 @@ function initLivrosBooksColumnsToggle() {
     const nextColumns = columnValues[(columnValues.indexOf(columns) + 1) % columnValues.length];
     toggleButton.setAttribute('aria-label', `Alternar grelha para ${nextColumns} colunas`);
     toggleButton.dataset.columns = String(columns);
-    if (persist) {
-      localStorage.setItem('livros-books-columns-preference', String(columns));
-    }
   };
 
   applyColumns(initialColumns);
@@ -298,7 +286,7 @@ function initLivrosBooksColumnsToggle() {
   toggleButton.addEventListener('click', () => {
     const currentColumns = Number(toggleButton.dataset.columns) || initialColumns;
     const nextColumns = columnValues[(columnValues.indexOf(currentColumns) + 1) % columnValues.length];
-    applyColumns(nextColumns, true);
+    applyColumns(nextColumns);
   });
 }
 

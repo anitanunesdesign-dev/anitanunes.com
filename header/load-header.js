@@ -29,6 +29,15 @@ document.addEventListener('DOMContentLoaded', () => {
         })
         .then((html) => {
             placeholder.innerHTML = html;
+            const visibleHeader = placeholder.querySelector('.site-header');
+            if (visibleHeader) {
+                const updateHeaderHeight = () => {
+                    document.documentElement.style.setProperty('--site-header-height', `${visibleHeader.getBoundingClientRect().height}px`);
+                };
+                new ResizeObserver(updateHeaderHeight).observe(visibleHeader);
+                updateHeaderHeight();
+            }
+
             if (typeof initLanguageSwitcher === 'function') {
                 initLanguageSwitcher();
             }

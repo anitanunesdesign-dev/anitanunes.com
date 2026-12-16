@@ -65,6 +65,19 @@ body.light-theme .site-header {
     gap: 15px;
 }
 
+.instagram-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+}
+
+.instagram-link img {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
 /* Navegação principal */
 .site-nav {
     display: flex;
@@ -272,10 +285,13 @@ body:not(.light-theme) .theme-icon.moon {
         order: 1;
     }
 
+    .instagram-link {
+        order: 2;
+    }
+
     .menu-toggle {
         display: inline-flex;
-        order: 2;
-        margin-left: auto;
+        order: 3;
         margin-right: 0;
     }
 
