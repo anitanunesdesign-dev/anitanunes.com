@@ -760,6 +760,10 @@ p.books-text__large{
         font-size: clamp(4rem, 18vw, 6rem);
     }
 
+    .landing-copy > p {
+        font-size: calc(1.15rem - 5px);
+    }
+
     .index-page .design-showcase--mito {
         container-type: inline-size;
     }

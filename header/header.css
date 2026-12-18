@@ -415,3 +415,9 @@ body:not(.light-theme) .theme-icon.moon {
         justify-content: center;
     }
 }
+
+@media (max-width: 767px) {
+    .nav-link {
+        font-size: calc(0.9rem + 1px);
+    }
+}
