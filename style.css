@@ -759,6 +759,17 @@ p.books-text__large{
     .landing-copy h1 {
         font-size: clamp(4rem, 18vw, 6rem);
     }
+
+    .index-page .design-showcase--mito {
+        container-type: inline-size;
+    }
+
+    .index-page .design-showcase--mito > .design-showcase__title {
+        width: 100%;
+        /* O título ocupa aproximadamente 7em nesta fonte. */
+        font-size: calc(100cqw / 7) !important;
+        white-space: nowrap;
+    }
 }
 
 /*  ------------------------------------------tablets e ecrãs pequenos END ----------------------------------------------------------------- */
