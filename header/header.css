@@ -73,14 +73,15 @@ body.light-theme .site-header {
     gap: 15px;
 }
 
-.instagram-link {
+.instagram-link,
+.linkedin-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-left: auto;
 }
 
-.instagram-link img {
+.instagram-link img,
+.linkedin-link img {
     display: block;
     width: 20px;
     height: 20px;
@@ -92,6 +93,7 @@ body.light-theme .site-header {
     align-items: center;
     gap: clamp(6px, 1vw, 12px);
     flex-wrap: wrap;
+    margin-left: auto;
 }
 
 /* Link do menu */
@@ -295,25 +297,55 @@ body:not(.light-theme) .theme-icon.moon {
     .header-inner {
         position: relative;
         justify-content: flex-start;
+        padding-block: 6px;
     }
 
     .brand-wrap {
         order: 1;
     }
 
-    .instagram-link {
+    .instagram-link,
+    .linkedin-link {
         order: 2;
+    }
+
+    .linkedin-link {
+        margin-left: auto;
     }
 
     .menu-toggle {
         display: inline-flex;
         order: 3;
+        width: 44px;
+        height: 44px;
+        gap: 3px;
         margin-right: 0;
+    }
+
+    .menu-toggle,
+    .menu-toggle:hover,
+    .menu-toggle:focus-visible,
+    body.light-theme .menu-toggle,
+    body.light-theme .menu-toggle:hover,
+    body.light-theme .menu-toggle:focus-visible {
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    .menu-toggle:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+    }
+
+    .menu-toggle__line {
+        width: 15px;
     }
 
     .site-nav {
         order: 4;
         display: none;
+        margin-left: 0;
         position: absolute;
         top: calc(100% + 1px);
         right: 24px;
@@ -343,7 +375,7 @@ body:not(.light-theme) .theme-icon.moon {
     }
 
     .site-header.is-menu-open .menu-toggle__line:nth-child(1) {
-        transform: translateY(6px) rotate(45deg);
+        transform: translateY(4px) rotate(45deg);
     }
 
     .site-header.is-menu-open .menu-toggle__line:nth-child(2) {
@@ -351,7 +383,7 @@ body:not(.light-theme) .theme-icon.moon {
     }
 
     .site-header.is-menu-open .menu-toggle__line:nth-child(3) {
-        transform: translateY(-6px) rotate(-45deg);
+        transform: translateY(-4px) rotate(-45deg);
     }
 
     .nav-link {
