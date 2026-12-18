@@ -157,11 +157,41 @@ body.light-theme .view-more-btn.stroke:hover {
 
 
 /* ------------------- Página inicial: área de apresentação ------------------- */
+body.index-page {
+    padding-top: var(--site-header-height, 54px);
+}
+
 /* Área que apresenta o nome e a imagem de entrada */
 .landing {
-    min-height: 70vh;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: calc(100vh - var(--site-header-height, 54px));
+    min-height: calc(100dvh - var(--site-header-height, 54px));
     display: flex;
     align-items: center;
+    color: #fff;
+    background: #5d1030;
+}
+
+.landing::before {
+    content: "";
+    position: absolute;
+    inset: -40px;
+    z-index: -1;
+    background: #5d1030 url('images/landing.jpg') center / cover no-repeat;
+    filter: url(#landing-waves);
+    animation: landing-drift 10s ease-in-out infinite;
+}
+
+@keyframes landing-drift {
+    0%, 100% {
+        transform: scale(1.04) translate3d(-1%, 0, 0);
+    }
+
+    50% {
+        transform: scale(1.04) translate3d(1%, -1%, 0);
+    }
 }
 
 /* Colunas do conteúdo introdutório */
@@ -225,6 +255,11 @@ letter-spacing: 2.8px;
     display: flex;
     justify-content: flex-start;
     margin: 12px 0 10px;
+}
+
+.home-editorial-section {
+    --h2-margin-left: 0;
+    --h2-padding-left: 5vw;
 }
 
 /* Grupo de ações da secção editorial */
@@ -490,7 +525,7 @@ letter-spacing: 2.8px;
     text-transform: uppercase;
     font-size: 1.15rem;
     letter-spacing: 0.08em;
-    color: var(--text-soft);
+    color: rgba(255, 255, 255, 0.85);
 }
 
 .landing-description {
@@ -498,7 +533,7 @@ letter-spacing: 2.8px;
     margin-left: var(--h2-margin-left);
     padding-left: var(--h2-padding-left);
     max-width: 760px;
-    color: var(--bg);
+    color: #fff;
 }
 
 .landing-copy .landing-description h2 {
@@ -516,7 +551,7 @@ letter-spacing: 2.8px;
     max-width: none !important;
     margin: 0 0 1rem !important;
     padding: 0 !important;
-    color: var(--bg);
+    color: inherit;
     font-size: 1rem;
     font-weight: 400;
     letter-spacing: normal;
@@ -717,6 +752,12 @@ p.books-text__large{
 
     .books-page .book-card {
         height: 90vh;
+    }
+}
+
+@media (max-width: 767px) {
+    .landing-copy h1 {
+        font-size: clamp(4rem, 18vw, 6rem);
     }
 }
 

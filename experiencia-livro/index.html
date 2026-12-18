@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" href="../images/favicon-anita.png">
+    <link rel="stylesheet" href="../fonts/fonts.css">
+    <title>A Tosquia em 3D | _Anita</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f3f0ed;
+            color: #201b1d;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        main {
+            width: min(100% - 2rem, 1100px);
+            margin: 0 auto;
+            padding: 2rem 0 3rem;
+        }
+
+        .back-link {
+            color: inherit;
+            font-size: 0.85rem;
+            text-underline-offset: 0.25em;
+        }
+
+        .intro {
+            margin-top: clamp(2.5rem, 6vw, 5rem);
+            text-align: center;
+        }
+
+        .intro p {
+            margin: 0.5rem 0;
+        }
+
+        .eyebrow {
+            color: #81153e;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            font-weight: 500;
+        }
+
+        .instruction {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .book-scene {
+            display: grid;
+            min-height: min(70vh, 590px);
+            padding: 3rem 2rem;
+            place-items: center;
+            perspective: 1000px;
+            touch-action: none;
+            cursor: grab;
+        }
+
+        .book-scene:focus-visible {
+            outline: 2px solid #81153e;
+            outline-offset: -2px;
+        }
+
+        .book-scene.is-dragging {
+            cursor: grabbing;
+        }
+
+        .book {
+            --pages: 72; /* Número de páginas */
+            --depth: calc(10px + (var(--pages) - 72) * 25px / 228);
+            position: relative;
+            width: min(260px, 55vw);
+            aspect-ratio: 614 / 918;
+            transform-style: preserve-3d;
+            transform: rotateX(var(--rotate-x, -8deg)) rotateY(var(--rotate-y, -22deg));
+            transition: transform 180ms ease-out;
+        }
+
+        .is-dragging .book {
+            transition: none;
+        }
+
+        .book-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            background-repeat: no-repeat;
+            background-size: 293% 178.3%;
+            background-position: center;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+        }
+
+        .book-front {
+            background-image: url('../images/tosquia_frente.png');
+            transform: translateZ(calc(var(--depth) / 2));
+        }
+
+        .book-back {
+            background-image: url('../images/tosquia_tras.png');
+            transform: rotateY(180deg) translateZ(calc(var(--depth) / 2));
+        }
+
+        .book-edge {
+            position: absolute;
+            transform-style: preserve-3d;
+        }
+
+        .book-pages,
+        .book-spine {
+            top: 0;
+            width: var(--depth);
+            height: 100%;
+            transform-origin: left center;
+            transform: translateZ(calc(var(--depth) / 2)) rotateY(90deg);
+        }
+
+        .book-pages {
+            left: 100%;
+            background: repeating-linear-gradient(90deg, #eee9dc 0 2px, #d3ccbd 3px 4px);
+        }
+
+        .book-spine {
+            left: 0;
+            background: #293d2a url('../images/tosquia_lombada.png') center / 100% 100% no-repeat;
+            transform: translateZ(calc(var(--depth) / -2)) rotateY(-90deg);
+        }
+
+        .book-top,
+        .book-bottom {
+            left: 0;
+            width: 100%;
+            height: var(--depth);
+            transform-origin: center top;
+            transform: translateZ(calc(var(--depth) / 2)) rotateX(-90deg);
+            background: repeating-linear-gradient(0deg, #eee9dc 0 2px, #d3ccbd 3px 4px);
+        }
+
+        .book-top {
+            top: 0;
+        }
+
+        .book-bottom {
+            top: 100%;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .controls button {
+            padding: 0.7rem 1rem;
+            border: 1px solid #81153e;
+            border-radius: 2rem;
+            background: transparent;
+            color: #81153e;
+            font: inherit;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .controls button:hover,
+        .controls button:focus-visible {
+            background: #81153e;
+            color: #fff;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .book {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <a class="back-link" href="../livros/">← Voltar aos livros</a>
+        <div class="intro">
+            <p class="eyebrow">Experiência 3D</p>
+            <h1>A Tosquia</h1>
+            <p>Mário Cameira Serra</p>
+            <p class="instruction" id="book-instructions">Arrasta o livro para o rodar ou usa as setas do teclado.</p>
+        </div>
+
+        <div class="book-scene" tabindex="0" role="group" aria-label="Livro A Tosquia em 3D" aria-describedby="book-instructions">
+            <div class="book" aria-hidden="true">
+                <div class="book-face book-front"></div>
+                <div class="book-face book-back"></div>
+                <div class="book-edge book-pages"></div>
+                <div class="book-edge book-spine"></div>
+                <div class="book-edge book-top"></div>
+                <div class="book-edge book-bottom"></div>
+            </div>
+        </div>
+        <div class="controls" aria-label="Controlos do livro">
+            <button type="button" data-rotate="-30">Rodar à esquerda</button>
+            <button type="button" data-reset>Repor</button>
+            <button type="button" data-rotate="30">Rodar à direita</button>
+        </div>
+    </main>
+    <script>
+        const scene = document.querySelector('.book-scene');
+        const book = document.querySelector('.book');
+        let rotationX = -8;
+        let rotationY = -22;
+        let pointer = null;
+
+        function updateRotation() {
+            book.style.setProperty('--rotate-x', `${rotationX}deg`);
+            book.style.setProperty('--rotate-y', `${rotationY}deg`);
+        }
+
+        scene.addEventListener('pointerdown', (event) => {
+            if (pointer || (event.pointerType === 'mouse' && event.button !== 0)) return;
+            pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+            scene.setPointerCapture(event.pointerId);
+            scene.classList.add('is-dragging');
+        });
+
+        scene.addEventListener('pointermove', (event) => {
+            if (!pointer || event.pointerId !== pointer.id) return;
+            rotationY += (event.clientX - pointer.x) * 0.6;
+            rotationX = Math.max(-60, Math.min(60, rotationX - (event.clientY - pointer.y) * 0.6));
+            pointer.x = event.clientX;
+            pointer.y = event.clientY;
+            updateRotation();
+        });
+
+        function endDrag(event) {
+            if (!pointer || event.pointerId !== pointer.id) return;
+            pointer = null;
+            scene.classList.remove('is-dragging');
+        }
+
+        scene.addEventListener('pointerup', endDrag);
+        scene.addEventListener('pointercancel', endDrag);
+        scene.addEventListener('lostpointercapture', endDrag);
+
+        scene.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') rotationY -= 15;
+            else if (event.key === 'ArrowRight') rotationY += 15;
+            else if (event.key === 'ArrowUp') rotationX = Math.max(-60, rotationX - 15);
+            else if (event.key === 'ArrowDown') rotationX = Math.min(60, rotationX + 15);
+            else return;
+            event.preventDefault();
+            updateRotation();
+        });
+
+        document.querySelectorAll('[data-rotate]').forEach((button) => {
+            button.addEventListener('click', () => {
+                rotationY += Number(button.dataset.rotate);
+                updateRotation();
+            });
+        });
+
+        document.querySelector('[data-reset]').addEventListener('click', () => {
+            rotationX = -8;
+            rotationY = -22;
+            updateRotation();
+        });
+    </script>
+</body>
+</html>

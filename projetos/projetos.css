@@ -3,6 +3,12 @@
     color: var(--text);
 }
 
+.projetos-page > .projetos-page__title,
+.projetos-page > p {
+    --h2-margin-left: 0;
+    --h2-padding-left: 5vw;
+}
+
 /* .projetos-page__title {
 
     font-family: 'Playfair Display', serif;
@@ -748,8 +754,26 @@ p[medidas] {
     }
 }
 
+@media (max-width: 1080px) {
+    .projetos-page .projetos-page__title,
+    .projetos-page > p {
+        margin-left: calc(5vw - 24px) !important;
+    }
+}
 
+@media (max-width: 768px) {
+    .projetos-page .projetos-page__title,
+    .projetos-page > p {
+        margin-left: calc(5vw - 28px) !important;
+    }
+}
 
+@media (max-width: 480px) {
+    .projetos-page .projetos-page__title,
+    .projetos-page > p {
+        margin-left: calc(5vw - 32px) !important;
+    }
+}
 
 /* --------------------------------------  O MEU PAPEL ----------------------------------------- */
 

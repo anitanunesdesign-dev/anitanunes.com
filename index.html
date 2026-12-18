@@ -29,6 +29,15 @@
 
 
 
+    <svg aria-hidden="true" focusable="false" width="0" height="0" style="position: absolute">
+        <filter id="landing-waves" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.004 0.015" numOctaves="2" seed="3" result="waves">
+                <animate attributeName="baseFrequency" dur="8s" values="0.004 0.015;0.009 0.022;0.004 0.015" repeatCount="indefinite" />
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="waves" scale="60" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+    </svg>
+
     <!-- Secção inicial da página -->
     <section class="landing">
         <div class="container landing-grid">
@@ -36,7 +45,7 @@
                 <h1>_Anita</h1>
                 <p>Designer Gráfica & Editorial</p>
                 <div class="landing-description">
-                    <p>Design gráfico e editorial desenvolvido com uma abordagem personalizada, onde cada projeto procura traduzir a identidade e a visão de quem o idealiza.</p>
+                    <!-- <p>Design gráfico e editorial desenvolvido com uma abordagem personalizada, onde cada projeto procura traduzir a identidade e a visão de quem o idealiza.</p>
                     <p>Com base na Guarda, Portugal, desenvolvo projetos de design editorial, paginação de livros, design gráfico, identidade visual e comunicação visual. </p>
                     <h3>Áreas de trabalho</h3>
                     <ul>
@@ -45,7 +54,7 @@
                         <li>Identidade visual e branding</li>
                         <li>Design gráfico e comunicação visual</li>
                     </ul>
-                    <p class="landing-description__location">Guarda · Portugal</p>
+                    <p class="landing-description__location">Guarda · Portugal</p> -->
                 </div>
             </div>
         </div>

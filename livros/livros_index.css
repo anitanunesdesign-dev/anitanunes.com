@@ -1,3 +1,8 @@
+.books-page .books > .container > h2,
+.books-page .books > .container > p {
+    --h2-margin-left: 0;
+    --h2-padding-left: 5vw;
+}
 
 .books p {
     text-align: left;

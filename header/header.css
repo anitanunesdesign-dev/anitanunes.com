@@ -1,3 +1,11 @@
+@font-face {
+    font-family: 'Montserrat Header';
+    src: url('/fonts/Montserrat-variable.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
 /* Header fixo */
 .site-header {
     position: fixed;
@@ -90,8 +98,9 @@ body.light-theme .site-header {
 .nav-link {
     color: var(--text);
     text-decoration: none;
-    font-size: clamp(0.5rem, 0.6vw, 0.7rem);
-    font-weight: 600;
+    font-family: 'Montserrat Header', sans-serif;
+    font-size: calc(clamp(0.5rem, 0.6vw, 0.7rem) + 3px);
+    font-weight: 550;
     text-transform: uppercase;
     padding: clamp(5px, 0.6vw, 7px) clamp(7px, 0.9vw, 10px);
     border-radius: 999px;
@@ -109,13 +118,13 @@ body.light-theme .site-header {
 /* Página ativa */
 .nav-link--highlight {
    color: var(--highlight);
-   font-weight: 900;
+   font-weight: 850;
 }
 
 /* Ativa no claro */
 body.light-theme .nav-link--highlight {
     /* background: rgba(0, 0, 0, 0.08); */
-    font-weight: 900;
+    font-weight: 850;
     color: var(--highlight);
 }
 
@@ -166,8 +175,9 @@ body.light-theme .menu-toggle:focus-visible {
 .brand {
     color: var(--text);
     text-decoration: none;
-    font-size: 1rem;
-    font-weight: 700;
+    font-family: 'Montserrat Header', sans-serif;
+    font-size: calc(1rem + 3px);
+    font-weight: 650;
     text-transform: uppercase;
 }
 
@@ -224,6 +234,12 @@ body:not(.light-theme) .theme-switcher {
     font-weight: 600;
     font-size: 0.7rem;
 
+}
+
+.lang-switcher .lang-btn {
+    font-family: 'Montserrat Header', sans-serif;
+    font-size: calc(0.7rem + 3px);
+    font-weight: 550;
 }
 
 /* Hover dos botões */
@@ -341,14 +357,17 @@ body:not(.light-theme) .theme-icon.moon {
     .nav-link {
         width: 90%;
         padding: 10px 10px;
-        font-size: 0.9rem;
+        font-size: calc(0.9rem + 3px);
         border-radius: 14px;
-        font-weight: 700;
+        font-weight: 650;
     }
 
-    .theme-switcher .theme-btn,
-    .lang-switcher .lang-btn {
+    .theme-switcher .theme-btn {
         font-size: 0.8rem;
+    }
+
+    .lang-switcher .lang-btn {
+        font-size: calc(0.8rem + 3px);
     }
 
     /* Garante a cor de destaque da página ativa dentro do menu hamburger */

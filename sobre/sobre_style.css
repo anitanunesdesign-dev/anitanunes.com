@@ -1,5 +1,6 @@
 .sobre-page main .books {
     padding-block: clamp(2rem, 6vw, 5rem);
+    container-type: inline-size;
 }
 
 .sobre-page main .books .container {
@@ -13,6 +14,7 @@
 
 .sobre-page main .books .sobre-content {
     min-width: 0;
+    margin-left: calc(5vw - (100cqw - min(100cqw - clamp(2rem, 5vw, 5rem), 100rem)) / 2);
 }
 
 .sobre-page main .books .sobre-image {
@@ -278,6 +280,10 @@
         width: min(100% - 2rem, 100rem);
         grid-template-columns: minmax(0, 1fr);
         gap: 2rem;
+    }
+
+    .sobre-page main .books .sobre-content {
+        margin-left: calc(5vw - 1rem);
     }
 
     .sobre-page main .books .sobre p {
